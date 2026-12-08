@@ -190,7 +190,7 @@ export default function SearchResults() {
         <div className="absolute inset-0 bg-white/70" />
         <div className="relative z-10 max-w-7xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 bg-[#7E22CE] text-white px-4 py-1.5 rounded-full text-xs font-black tracking-widest uppercase shadow-md">
-            <Plane className="w-4 h-4" /> Google Flights results
+            {/* <Plane className="w-4 h-4" /> Google Flights results */}
           </div>
           <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#4C1D95] leading-none">
             Compare flights
