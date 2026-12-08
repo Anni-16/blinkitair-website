@@ -16,6 +16,9 @@ import SearchResults from './pages/SearchResults';
 import CarRentalsPage from './pages/CarRentalsPage';
 import CustomerSupport from './pages/CustomerSupport';
 import LegalPolicy from './pages/LegalPolicy';
+import FlightBooking from './pages/FlightBooking';
+import BookingConfirmation from './pages/BookingConfirmation';
+import AboutUs from './pages/AboutUs';
 
 import './App.css';
 
@@ -28,6 +31,7 @@ function App() {
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/about" element={<AboutUs />} />
             <Route path="/destinations" element={<Destinations />} />
             <Route path="/destinations/:id" element={<DestinationDetail />} />
             <Route path="/airlines" element={<Airlines />} />
@@ -35,7 +39,11 @@ function App() {
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/blogs/:id" element={<BlogDetail />} />
             <Route path="/flights" element={<SearchResults />} />
+            <Route path="/flight-results" element={<SearchResults />} />
+            <Route path="/flight-result" element={<SearchResults />} />
             <Route path="/search-results" element={<SearchResults />} />
+            <Route path="/book" element={<FlightBooking />} />
+            <Route path="/booking-confirmation" element={<BookingConfirmation />} />
             <Route path="/car-rentals" element={<CarRentalsPage />} />
             <Route path="/contact" element={<CustomerSupport />} />
             <Route path="/support" element={<CustomerSupport />} />

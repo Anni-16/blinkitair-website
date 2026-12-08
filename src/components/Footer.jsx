@@ -1,6 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Plane, Phone, Mail, MapPin, ShieldCheck, Heart } from "lucide-react";
+import { Plane, Phone, Mail, MapPin, ShieldCheck } from "lucide-react";
+import visaImg from '../assets/visa.jpg';
+import mastercardImg from '../assets/master-card.jpg';
+import amexImg from '../assets/american-express.jpg';
+import discoverImg from '../assets/discover.jpg';
 
 export default function Footer() {
   return (
@@ -43,7 +47,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[#2563EB]" />
-                <span className="text-black">Serving travelers worldwide</span>
+                <span className="text-black">123 Travel Street, City, State 12345</span>
               </div>
             </div>
           </div>
@@ -212,22 +216,12 @@ export default function Footer() {
               256-Bit SSL Encrypted Booking Checkout
             </span>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="bg-white px-3 py-1 rounded-lg text-[#4C1D95] border border-[#C084FC]/40 shadow-sm font-black">
-              VISA
-            </span>
-            <span className="bg-white px-3 py-1 rounded-lg text-[#4C1D95] border border-[#C084FC]/40 shadow-sm font-black">
-              MasterCard
-            </span>
-            <span className="bg-white px-3 py-1 rounded-lg text-[#4C1D95] border border-[#C084FC]/40 shadow-sm font-black">
-              AMEX
-            </span>
-            <span className="bg-white px-3 py-1 rounded-lg text-[#4C1D95] border border-[#C084FC]/40 shadow-sm font-black">
-              Discover
-            </span>
-            <span className="bg-white px-3 py-1 rounded-lg text-[#4C1D95] border border-[#C084FC]/40 shadow-sm font-black">
-              PayPal
-            </span>
+          <div className="flex items-center gap-3 flex-wrap">
+            <img src={visaImg} alt="Visa" className="h-7 w-auto object-contain bg-white rounded-lg px-2 py-1 border border-[#C084FC]/40 shadow-sm" />
+            <img src={mastercardImg} alt="Mastercard" className="h-7 w-auto object-contain bg-white rounded-lg px-2 py-1 border border-[#C084FC]/40 shadow-sm" />
+            <img src={amexImg} alt="American Express" className="h-7 w-auto object-contain bg-white rounded-lg px-2 py-1 border border-[#C084FC]/40 shadow-sm" />
+            <img src={discoverImg} alt="Discover" className="h-7 w-auto object-contain bg-white rounded-lg px-2 py-1 border border-[#C084FC]/40 shadow-sm" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" className="h-7 w-auto object-contain bg-white rounded-lg px-2 py-1 border border-[#C084FC]/40 shadow-sm" />
           </div>
         </div>
 

@@ -19,7 +19,7 @@ if ($departureToken !== '') {
     if (strlen($departureToken) > 10000 || preg_match('/\s/', $departureToken) === 1) {
         sendJson(400, ['error' => 'The selected outbound flight token is invalid.']);
     }
-    $response = searchSerpApi(['departure_token' => $departureToken, 'currency' => 'USD', 'hl' => 'en']);
+    $response = searchSerpApi(['departure_token' => $departureToken, 'currency' => 'USD', 'hl' => 'en', 'gl' => 'us']);
     sendJson(200, formatSearchResponse($response));
 }
 
@@ -60,6 +60,7 @@ $parameters = [
     'travel_class' => $travelClass,
     'currency' => 'USD',
     'hl' => 'en',
+    'gl' => 'us',
 ];
 
 if ($type === '1') {
