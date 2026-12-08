@@ -384,23 +384,37 @@ export default function SearchResults() {
                         <span className="text-[10px] text-gray-400 font-extrabold uppercase block">Fare shown</span>
                         <span className="text-3xl font-black text-[#4C1D95]">{formatPrice(flight.price)}</span>
                       </div>
-                      {isRoundTrip ? (
+                      <Link
+                        to={`/book?${new URLSearchParams({
+                          airline: flight.airline,
+                          flightNumber: flight.flightNumber,
+                          origin: flight.origin,
+                          originCity: flight.originCity,
+                          destination: flight.destination,
+                          destCity: flight.destCity,
+                          departTime: flight.departTime,
+                          arrivalTime: flight.arrivalTime,
+                          duration: flight.duration,
+                          stops: flight.stops,
+                          price: flight.price,
+                          cabin: flight.cabin,
+                          baggage: flight.baggage,
+                          outbound_date: outboundDate,
+                          return_date: returnDate,
+                          adults: searchParams.get('adults') || '1',
+                        }).toString()}`}
+                        className="bg-[#7E22CE] hover:bg-[#581C87] text-white font-black text-xs px-5 py-3 rounded-2xl shadow-md transition-all mt-2 block text-center"
+                      >
+                        Book Now
+                      </Link>
+                      {isRoundTrip && (
                         <button
                           type="button"
                           onClick={() => searchReturnFlights(flight)}
-                          className="bg-[#7E22CE] hover:bg-[#581C87] text-white font-black text-xs px-5 py-3 rounded-2xl shadow-md transition-all mt-2"
+                          className="bg-white hover:bg-[#F3E8FF] border border-[#7E22CE] text-[#7E22CE] font-black text-xs px-5 py-3 rounded-2xl transition-all mt-2 w-full"
                         >
-                          {activeReturnSearch?.outboundId === flight.id ? 'Hide return options' : 'Choose return'}
+                          {activeReturnSearch?.outboundId === flight.id ? 'Hide returns' : 'See returns'}
                         </button>
-                      ) : (
-                        <a
-                          href={`https://www.google.com/travel/flights?q=${encodeURIComponent(googleFlightsQuery)}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="bg-[#7E22CE] hover:bg-[#581C87] text-white font-black text-xs px-5 py-3 rounded-2xl shadow-md transition-all mt-2"
-                        >
-                          View fare
-                        </a>
                       )}
                     </div>
                   </div>

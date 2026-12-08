@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 import { env } from 'node:process'
 
 const phpApiBasePath = env.PHP_API_BASE_PATH === undefined
-  ? '/blinkitair.com'
+  ? '/blinkitair-website'
   : env.PHP_API_BASE_PATH.replace(/\/+$/, '')
 
 // https://vite.dev/config/
