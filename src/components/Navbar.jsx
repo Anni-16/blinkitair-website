@@ -1,32 +1,16 @@
-import { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Phone, Plane, Menu, X, ChevronDown, Sparkles, MapPin } from 'lucide-react';
+import { Phone, Plane, Menu, X, ChevronDown, Sparkles, MapPin, Compass } from 'lucide-react';
 import { DESTINATIONS, AIRLINES } from '../data/mockData';
 
-const navLinkCls = ({ isActive }) =>
-  `font-bold text-sm transition-colors py-1 whitespace-nowrap ${isActive ? 'text-[#2563EB] border-b-2 border-[#2563EB]' : 'text-[#4C1D95] hover:text-[#2563EB]'}`;
-
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [destOpen, setDestOpen] = useState(false);
-  const [airlineOpen, setAirlineOpen] = useState(false);
-  const destRef = useRef(null);
-  const airlineRef = useRef(null);
-
-  // Close dropdowns on outside click
-  useEffect(() => {
-    const handler = (e) => {
-      if (destRef.current && !destRef.current.contains(e.target)) setDestOpen(false);
-      if (airlineRef.current && !airlineRef.current.contains(e.target)) setAirlineOpen(false);
-    };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
-  }, []);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [destDropdownOpen, setDestDropdownOpen] = useState(false);
+  const [airlineDropdownOpen, setAirlineDropdownOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-[#C084FC]/30">
-
-      {/* Top Banner */}
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-[#C084FC]/30">
+      {/* Top Banner Line */}
       <div className="bg-[#F3E8FF] text-[#4C1D95] text-xs py-2.5 px-4 border-b border-[#C084FC]/20 font-semibold">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div className="flex items-center gap-2">
@@ -44,56 +28,70 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Nav */}
+      {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-6">
-
+        <div className="flex items-center justify-between h-20">
+          
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 group">
-            <div className="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-              <Plane className="w-5 h-5 text-white -rotate-45" />
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-11 h-11 rounded-2xl bg-[#2563EB] flex items-center justify-center text-white shadow-md shadow-[#2563EB]/30 group-hover:scale-105 transition-transform">
+              <Plane className="w-6 h-6 transform -rotate-45 text-white" />
             </div>
-            <div className="leading-tight">
-              <span className="text-xl font-black tracking-tight text-[#4C1D95]">
+            <div>
+              <span className="text-2xl font-black tracking-tight text-[#4C1D95] font-sans">
                 Blinkit<span className="text-[#2563EB]">Air</span>
               </span>
-              <span className="block text-[9px] font-bold text-[#2563EB] uppercase tracking-widest -mt-0.5">
+              <span className="block text-[10px] font-bold text-[#2563EB] uppercase tracking-widest -mt-1">
                 Operated by BlinkitAir LLC
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden lg:flex items-center gap-5 flex-1 justify-center">
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-6">
+            <NavLink 
+              to="/" 
+              className={({ isActive }) => 
+                `font-bold text-sm transition-colors py-2 ${isActive ? 'text-[#2563EB] border-b-2 border-[#2563EB]' : 'text-[#4C1D95] hover:text-[#2563EB]'}`
+              }
+            >
+              Home
+            </NavLink>
 
-            <NavLink to="/" end className={navLinkCls}>Home</NavLink>
-            <NavLink to="/about" className={navLinkCls}>About Us</NavLink>
+            <NavLink 
+              to="/about" 
+              className={({ isActive }) => 
+                `font-bold text-sm transition-colors py-2 ${isActive ? 'text-[#2563EB] border-b-2 border-[#2563EB]' : 'text-[#4C1D95] hover:text-[#2563EB]'}`
+              }
+            >
+              About Us
+            </NavLink>
 
             {/* Destinations Dropdown */}
-            <div ref={destRef} className="relative">
-              <button
-                onClick={() => { setDestOpen((o) => !o); setAirlineOpen(false); }}
-                className="flex items-center gap-1 font-bold text-sm text-[#4C1D95] hover:text-[#2563EB] transition-colors py-1 whitespace-nowrap"
+            <div className="relative group" onMouseEnter={() => setDestDropdownOpen(true)} onMouseLeave={() => setDestDropdownOpen(false)}>
+              <Link 
+                to="/destinations"
+                className="flex items-center gap-1 font-bold text-[#4C1D95] hover:text-[#2563EB] transition-colors py-2 text-sm"
               >
-                Destinations <ChevronDown className={`w-3.5 h-3.5 text-[#2563EB] transition-transform ${destOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {destOpen && (
-                <div className="absolute top-full left-0 mt-2 w-68 bg-white rounded-2xl shadow-xl border border-[#C084FC]/30 p-2 z-50 min-w-[260px]">
-                  <div className="flex items-center justify-between px-3 py-1.5 mb-1 border-b border-gray-100">
-                    <span className="text-[10px] font-extrabold text-[#4C1D95] uppercase flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#2563EB]" /> Featured
+                Destinations <ChevronDown className="w-4 h-4 text-[#2563EB]" />
+              </Link>
+
+              {destDropdownOpen && (
+                <div className="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-[#C084FC]/30 p-3 animate-fadeIn z-50">
+                  <div className="flex items-center justify-between px-3 py-1 mb-1 border-b border-[#FAF5FF]">
+                    <span className="text-[11px] font-extrabold text-[#4C1D95] uppercase flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-[#2563EB]" /> Featured destinations
                     </span>
-                    <Link to="/destinations" onClick={() => setDestOpen(false)} className="text-[10px] text-[#2563EB] font-bold hover:underline">View All</Link>
+                    <Link to="/destinations" className="text-[11px] text-[#2563EB] font-bold hover:underline">View All</Link>
                   </div>
                   {DESTINATIONS.slice(0, 5).map((dest) => (
                     <Link
                       key={dest.id}
                       to={`/destinations/${dest.id}`}
-                      onClick={() => setDestOpen(false)}
-                      className="block px-3 py-2 rounded-xl hover:bg-[#F3E8FF] transition-colors"
+                      className="block px-3 py-2 rounded-xl text-xs text-[#4C1D95] hover:bg-[#F3E8FF] hover:text-[#2563EB] font-semibold transition-colors"
                     >
-                      <div className="text-xs font-bold text-[#4C1D95]">{dest.name}</div>
-                      <div className="text-[10px] text-gray-500 truncate">{dest.tagline}</div>
+                      <div className="font-bold">{dest.name}</div>
+                      <p className="text-[10px] text-black font-normal truncate">{dest.tagline}</p>
                     </Link>
                   ))}
                 </div>
@@ -101,90 +99,87 @@ export default function Navbar() {
             </div>
 
             {/* Airlines Dropdown */}
-            <div ref={airlineRef} className="relative">
-              <button
-                onClick={() => { setAirlineOpen((o) => !o); setDestOpen(false); }}
-                className="flex items-center gap-1 font-bold text-sm text-[#4C1D95] hover:text-[#2563EB] transition-colors py-1 whitespace-nowrap"
+            <div className="relative group" onMouseEnter={() => setAirlineDropdownOpen(true)} onMouseLeave={() => setAirlineDropdownOpen(false)}>
+              <Link 
+                to="/airlines"
+                className="flex items-center gap-1 font-bold text-[#4C1D95] hover:text-[#2563EB] transition-colors py-2 text-sm"
               >
-                Airlines <ChevronDown className={`w-3.5 h-3.5 text-[#2563EB] transition-transform ${airlineOpen ? 'rotate-180' : ''}`} />
-              </button>
-              {airlineOpen && (
-                <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-[#C084FC]/30 p-2 z-50">
-                  <div className="flex items-center justify-between px-3 py-1.5 mb-1 border-b border-gray-100">
-                    <span className="text-[10px] font-extrabold text-[#4C1D95] uppercase flex items-center gap-1">
-                      <Plane className="w-3 h-3 text-[#2563EB]" /> Partners
+                Airlines <ChevronDown className="w-4 h-4 text-[#2563EB]" />
+              </Link>
+
+              {airlineDropdownOpen && (
+                <div className="absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-[#C084FC]/30 p-3 animate-fadeIn z-50">
+                  <div className="flex items-center justify-between px-3 py-1 mb-1 border-b border-[#FAF5FF]">
+                    <span className="text-[11px] font-extrabold text-[#4C1D95] uppercase flex items-center gap-1">
+                      <Plane className="w-3 h-3 text-[#2563EB]" /> Airline Partners
                     </span>
-                    <Link to="/airlines" onClick={() => setAirlineOpen(false)} className="text-[10px] text-[#2563EB] font-bold hover:underline">View All</Link>
+                    <Link to="/airlines" className="text-[11px] text-[#2563EB] font-bold hover:underline">View All</Link>
                   </div>
                   {AIRLINES.slice(0, 5).map((airline) => (
                     <Link
                       key={airline.id}
                       to={`/airlines/${airline.id}`}
-                      onClick={() => setAirlineOpen(false)}
-                      className="block px-3 py-2 rounded-xl hover:bg-[#F3E8FF] transition-colors"
+                      className="block px-3 py-2 rounded-xl text-xs text-[#4C1D95] hover:bg-[#F3E8FF] hover:text-[#2563EB] font-semibold transition-colors"
                     >
-                      <div className="text-xs font-bold text-[#4C1D95]">{airline.name}</div>
-                      <div className="text-[10px] text-gray-500">{airline.code} · {airline.hub}</div>
+                      <div className="font-bold">{airline.name}</div>
+                      <p className="text-[10px] text-black font-normal">{airline.code} • {airline.tagline}</p>
                     </Link>
                   ))}
                 </div>
               )}
             </div>
 
-            <NavLink to="/flights" className={navLinkCls}>Flights</NavLink>
-            <NavLink to="/blogs" className={navLinkCls}>Blogs</NavLink>
-            <NavLink to="/car-rentals" className={navLinkCls}>Car Rentals</NavLink>
-            <NavLink to="/contact" className={navLinkCls}>Contact</NavLink>
+            <NavLink to="/flights" className={({ isActive }) => `font-bold text-sm transition-colors py-2 ${isActive ? 'text-[#2563EB] border-b-2 border-[#2563EB]' : 'text-[#4C1D95] hover:text-[#2563EB]'}`}>
+              Flight Deals
+            </NavLink>
+
+            <NavLink to="/car-rentals" className={({ isActive }) => `font-bold text-sm transition-colors py-2 ${isActive ? 'text-[#2563EB] border-b-2 border-[#2563EB]' : 'text-[#4C1D95] hover:text-[#2563EB]'}`}>
+              Car Rentals
+            </NavLink>
+
+            <NavLink to="/contact" className={({ isActive }) => `font-bold text-sm transition-colors py-2 ${isActive ? 'text-[#2563EB] border-b-2 border-[#2563EB]' : 'text-[#4C1D95] hover:text-[#2563EB]'}`}>
+              Contact Us
+            </NavLink>
           </nav>
 
-          {/* CTA Button */}
-          <a
-            href="tel:+1-800-000-0000"
-            className="hidden lg:flex items-center gap-2 bg-[#2563EB] hover:bg-[#1d4ed8] text-white font-black text-xs px-4 py-2.5 rounded-full shadow-md transition-all flex-shrink-0 whitespace-nowrap"
-          >
-            <Phone className="w-3.5 h-3.5" />
-            Call Expert
-          </a>
+          {/* Desktop Right CTA */}
+          <div className="hidden lg:flex items-center gap-4">
+            <a 
+              href="tel:+x-xxx-xxx-xxxx" 
+              className="flex items-center gap-2 bg-[#2563EB] hover:bg-[#1d4ed8] text-white font-extrabold text-sm px-5 py-3 rounded-full shadow-md hover:scale-[1.02] transition-all"
+            >
+              <Phone className="w-4 h-4 fill-white text-white" />
+              <span className="text-white">Speak With A Travel Expert</span>
+            </a>
+          </div>
 
-          {/* Mobile Toggle */}
-          <button
-            onClick={() => setMobileOpen((o) => !o)}
-            className="lg:hidden p-2 rounded-xl bg-[#F3E8FF] text-[#2563EB]"
+          {/* Mobile Menu Button */}
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2.5 rounded-xl bg-[#F3E8FF] text-[#2563EB]"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-6 h-6 text-[#2563EB]" /> : <Menu className="w-6 h-6 text-[#2563EB]" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#C084FC]/20 px-4 pt-3 pb-6 space-y-1">
-          {[
-            ['/', 'Home'],
-            ['/about', 'About Us'],
-            ['/destinations', 'Destinations'],
-            ['/airlines', 'Airlines'],
-            ['/flights', 'Flights'],
-            ['/blogs', 'Blogs'],
-            ['/car-rentals', 'Car Rentals'],
-            ['/contact', 'Contact Us'],
-          ].map(([to, label]) => (
-            <Link
-              key={to}
-              to={to}
-              onClick={() => setMobileOpen(false)}
-              className="block py-2.5 px-3 text-sm font-bold text-[#4C1D95] hover:bg-[#F3E8FF] rounded-xl transition-colors"
-            >
-              {label}
-            </Link>
-          ))}
-          <a
-            href="tel:+1-800-000-0000"
-            className="flex items-center justify-center gap-2 bg-[#2563EB] text-white font-black py-3 rounded-2xl mt-3"
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#FAF5FF] border-b border-[#C084FC]/30 px-4 pt-3 pb-6 space-y-3">
+          <Link to="/" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-[#4C1D95] border-b border-[#C084FC]/20">Home</Link>
+          <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-[#4C1D95] border-b border-[#C084FC]/20">About Us</Link>
+          <Link to="/destinations" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-[#4C1D95] border-b border-[#C084FC]/20">Destinations</Link>
+          <Link to="/airlines" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-[#4C1D95] border-b border-[#C084FC]/20">Partner Airlines</Link>
+          <Link to="/flights" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-[#4C1D95] border-b border-[#C084FC]/20">Flight Deals & Search</Link>
+          <Link to="/car-rentals" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-[#4C1D95] border-b border-[#C084FC]/20">Car Rentals</Link>
+          <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-[#4C1D95] border-b border-[#C084FC]/20">Contact Us</Link>
+          <a 
+            href="tel:+x-xxx-xxx-xxxx" 
+            className="flex items-center justify-center gap-2 bg-[#2563EB] text-white font-black py-3 rounded-2xl shadow-md mt-4"
           >
-            <Phone className="w-4 h-4" />
-            Call +1-800-000-0000
+            <Phone className="w-5 h-5 text-white" />
+            <span className="text-white">Call +x-xxx-xxx-xxxx</span>
           </a>
         </div>
       )}
